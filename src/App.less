@@ -1,0 +1,295 @@
+/* Variables and component styling */
+
+@green: #54E6AF;
+@blue950: #121725;
+@blue900: #2C344B;
+@blue600: #5A668A;
+@blue300: #C2CBE5;
+@white: #FFFFFF;
+@red: #FB3E3E;
+
+@font-face {
+  font-family: Chivo Light;
+  src: url(./assets/fonts/Chivo-Light.ttf);
+}
+@font-face {
+  font-family: Chivo Bold;
+  src: url(./assets/fonts/Chivo-Bold.ttf);
+}
+
+.tp1 {
+  font-family: Chivo Light;
+  font-size: 3rem;
+  line-height: 120%;
+  letter-spacing: 0px;
+  text-transform: uppercase;
+}
+.tp2 {
+  font-family: Chivo Light;
+  font-size: 1.125rem;
+  line-height: 150%;
+  letter-spacing: 0px;
+}
+.tp3 {
+  font-family: Chivo Bold;
+  font-size: 0.875rem;
+  line-height: 200%;
+  letter-spacing: 0px;
+}
+
+.req-button {
+  border-radius: 28px;
+  padding: 0.5rem 2rem;
+  text-align: center;
+  color: @blue950;
+  background: @green;
+  filter: drop-shadow(0 2px 4px #54E6AF14);
+  border: none;
+  .tp3();
+}
+.req-button:hover {
+  transition: background 300ms ease-in;
+  background: #AAF2D7;
+}
+.req-button-mobile {
+  .req-button();
+  width: 303px;
+}
+.req-button-mobile:hover {
+  background-color: #54E6AF50;
+}
+
+#email-mobile::placeholder, #email::placeholder {
+  .tp3();
+  color: #FFFFFF50;
+}
+
+.error {
+  outline: 2px solid red;
+}
+
+.error-msg {
+    display: none;
+    color: @red;
+    padding-inline: 2rem;
+    font-family: Chivo Bold;
+    font-size: 0.75rem;
+    text-align: left;
+}
+.error-msg.visible {
+  display: block;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  form {
+    background-color: @blue900;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    padding: 0.25rem;
+  }
+}
+
+
+.form-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: fit-content;
+  align-items: center;
+  form {
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+#email {
+  padding-inline: 1.5rem;
+  border: none;
+  .tp3();
+  color: white;
+  background-color: inherit;
+}
+
+#email-mobile {
+  width: 303px;
+  background-color: @blue900;
+  .tp3();
+  color: #FFFFFF;
+  padding: 0.5rem 2rem;
+  border-radius: 999px;
+  border: none;
+}
+
+/* Main styling */
+
+body {
+  background-color: @blue950;
+}
+
+#root {
+    background: 
+      linear-gradient(rgba(18, 23, 37, 0.9), rgba(18, 23, 37, 0.9)),
+      linear-gradient(rgba(84, 230, 175, 0.21), rgba(84, 230, 175, 0.21)),
+      url(./assets/mobile/image-host.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  gap: 3.5rem;
+  .main-logo {
+    align-self: center;
+  }
+  .content {
+    .main-content {
+      display: contents;
+    }
+    .main-logo {
+      display: none;
+    }
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    text-align: center;
+    .text {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      .pod-header {
+        .tp1();
+        font-size: 2rem;
+        color: white;
+        span {
+          color: @green;
+        }
+      }
+      .pod-desc {
+        .tp2();
+        font-size: 0.875rem;
+        color: @blue300;
+      }
+    }
+    .form {
+      display: none;
+    }
+    .form-mobile {
+      align-self: center;
+    }
+  }
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  .spotify {
+    width: 56px;
+    height: 17px;
+  }
+  .apple {
+    width: 45px;
+    height: 17px;
+  }
+  .google {
+    width: 73px;
+    height: 11px;
+  }
+  .pocketcasts {
+    width: 76px;
+    height: 15px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+
+  #root {
+    background-image: url('./assets/desktop/bg-pattern-dots.svg'), url(./assets/tablet/image-host.jpg);
+    background-size: auto auto, 491px 868px;
+    background-position: 118% 90%, top right;
+    padding: 2.75rem;
+    align-items: flex-start;
+  }
+
+  main {
+    max-width: 1120px;
+    flex-direction: row;
+    gap: initial;
+    .main-logo {
+      display: none;
+    }
+    .content {
+      gap: 6.5rem;
+      .main-logo {
+        display: block;
+        align-self: flex-start;
+      }
+      .main-content {
+        background-color: @blue950;
+        display: flex;
+        flex-direction: column;
+        width: 592px;
+        padding-top: 5.5rem;
+        padding-right: 4rem;
+        gap: 2.5rem;
+        .text {
+          text-align: left;
+          gap: 1.5rem;
+          .pod-header {
+            font-size: 3rem;
+          }
+          .pod-desc {
+            max-width: 40ch;
+            font-size: 1.125rem;
+          }
+        }
+      }
+      .form-mobile {
+        display: none;
+      }
+      .form {
+        display: flex;
+      }
+      .logos {
+        order: 3;
+        padding-top: 1.5rem;
+        gap: 2.5rem;
+        img {
+          width: auto;
+          height: auto;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1440px) {
+  #root {
+    background-image: url('./assets/desktop/bg-pattern-dots.svg'), url(./assets/desktop/image-host.jpg);
+    background-size: auto auto, 960px 654px;
+    background-position: 100% 90%, center right;
+    padding: 5rem;
+  }
+
+  main {
+    .content {
+      .main-content {
+        width: 736px;
+      }
+    }
+  }
+}
